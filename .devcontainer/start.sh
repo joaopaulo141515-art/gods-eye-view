@@ -11,7 +11,13 @@ LOG=/tmp/gev-server.log
 STAMP=dist/.built-from
 
 # Pick up the latest fixes pushed to this fork (no-op if offline/diverged).
+# If this script itself changed, restart it so the new version runs.
+BEFORE=$(git rev-parse HEAD)
 git pull --ff-only -q >/dev/null 2>&1 || true
+if [ "$(git rev-parse HEAD)" != "$BEFORE" ] && [ -z "$GEV_RESTARTED" ]; then
+  exec 9>&-
+  GEV_RESTARTED=1 exec bash "$0" "$@"
+fi
 [ -d node_modules ] || npm ci
 
 # Rebuild when the code or the browser keys (Codespaces secrets) change.
@@ -24,19 +30,30 @@ if [ "$NEED_BUILD" = 1 ] || ! pgrep -f "vite preview" >/dev/null; then
   pkill -f "vite" 2>/dev/null && sleep 1
 fi
 
+MODE=preview
 if [ "$NEED_BUILD" = 1 ]; then
-  echo "Preparando a versao rapida (1 a 2 minutos)..."
-  if npm run build > /tmp/gev-build.log 2>&1; then
+  echo "Preparando a versao rapida (1 a 3 minutos)..."
+  if NODE_OPTIONS=--max-old-space-size=3072 npm run build > /tmp/gev-build.log 2>&1 \
+    || { echo "Tentando de novo..."; npm ci > /tmp/gev-ci.log 2>&1; \
+         NODE_OPTIONS=--max-old-space-size=3072 npm run build > /tmp/gev-build.log 2>&1; }; then
     echo "$HEAD_SHA" > "$STAMP"
+  elif [ -f dist/index.html ]; then
+    echo "Build novo falhou; usando a versao rapida anterior. Erro:"
+    tail -n 15 /tmp/gev-build.log
   else
-    echo "Falha no build, veja: cat /tmp/gev-build.log"
-    exit 0
+    echo "Build falhou; ligando no modo antigo (mais lento). Erro:"
+    tail -n 15 /tmp/gev-build.log
+    MODE=dev
   fi
 fi
 
 export GEV_ALLOWED_HOSTS="${CODESPACE_NAME}-${PORT}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
 if ! curl -s -o /dev/null "http://localhost:$PORT/"; then
-  nohup npx vite preview --port "$PORT" --strictPort > "$LOG" 2>&1 &
+  if [ "$MODE" = dev ]; then
+    nohup npm run dev -- --port "$PORT" > "$LOG" 2>&1 &
+  else
+    nohup npx vite preview --port "$PORT" --strictPort > "$LOG" 2>&1 &
+  fi
   echo "Ligando o God's Eye View..."
   for _ in $(seq 1 60); do
     curl -s -o /dev/null "http://localhost:$PORT/" && break
