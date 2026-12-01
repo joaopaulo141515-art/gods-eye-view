@@ -14,7 +14,8 @@ STAMP=dist/.built-from
 git pull --ff-only -q >/dev/null 2>&1 || true
 [ -d node_modules ] || npm ci
 
-HEAD_SHA=$(git rev-parse HEAD)
+# Rebuild when the code or the browser keys (Codespaces secrets) change.
+HEAD_SHA="$(git rev-parse HEAD)-$(printf %s "${CESIUM_ION_TOKEN:-}|${GOOGLE_MAPS_API_KEY:-}" | sha256sum | cut -c1-12)"
 NEED_BUILD=1
 [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$HEAD_SHA" ] && NEED_BUILD=0
 

@@ -511,7 +511,8 @@
       "src/sky/assets.js",
       "src/globeInView.js",
       "src/render/cesium/imageryLookAhead.js",
-      "src/cockpitOrbital.js"
+      "src/cockpitOrbital.js",
+      "src/liteMode.js"
     ],
     "external": ["cesium"]
   },
@@ -1989,7 +1990,8 @@
       "src/browserStorage.js",
       "src/data/approxDistance.js",
       "src/reducedMotion.js",
-      "src/data/units.js"
+      "src/data/units.js",
+      "src/liteMode.js"
     ],
     "external": [
       "cesium",
@@ -2880,7 +2882,8 @@
       "src/sky/assets.js",
       "src/render/cesium/cardPreviews.js",
       "src/data/viewSheet.js",
-      "src/data/spriteOrder.js"
+      "src/data/spriteOrder.js",
+      "src/liteMode.js"
     ],
     "external": ["cesium", "pbf", "@mapbox/vector-tile", "kdbush"]
   },
@@ -2980,7 +2983,8 @@
       "src/maps/keylessTerrain.js",
       "src/time/frameWait.js",
       "src/data/viewSheet.js",
-      "src/data/spriteOrder.js"
+      "src/data/spriteOrder.js",
+      "src/liteMode.js"
     ],
     "external": ["cesium", "pbf", "@mapbox/vector-tile", "kdbush"]
   },
@@ -3735,7 +3739,8 @@
       "src/render/occlusion/depthProbe.js",
       "src/data/detectionOcclusion.js",
       "src/data/viewSheet.js",
-      "src/data/spriteOrder.js"
+      "src/data/spriteOrder.js",
+      "src/liteMode.js"
     ],
     "external": ["cesium", "pbf", "@mapbox/vector-tile", "kdbush"]
   },
@@ -3941,7 +3946,8 @@
       "src/data/fnv1a.js",
       "src/data/spriteOrder.js",
       "src/browserStorage.js",
-      "src/data/cctvCalibrationWords.js"
+      "src/data/cctvCalibrationWords.js",
+      "src/liteMode.js"
     ],
     "external": ["hls.js", "cesium", "pbf", "@mapbox/vector-tile", "kdbush"]
   },
@@ -4538,7 +4544,8 @@
       "src/data/detectionOcclusion.js",
       "src/maps/keylessTerrain.js",
       "src/data/viewSheet.js",
-      "src/data/spriteOrder.js"
+      "src/data/spriteOrder.js",
+      "src/liteMode.js"
     ],
     "external": ["cesium", "pbf", "@mapbox/vector-tile", "kdbush"]
   },
@@ -6173,7 +6180,8 @@
       "src/data/satelliteViews.json",
       "src/layers/satellites/viewSprites.js",
       "src/data/vesselViews.js",
-      "src/data/vesselViews.json"
+      "src/data/vesselViews.json",
+      "src/liteMode.js"
     ],
     "external": [
       "hls.js",
@@ -7087,7 +7095,8 @@
       "src/data/missionsByTime.js",
       "src/layers/streetLevel/photos.js",
       "src/ui/contextEvents.js",
-      "src/ui/hazardSources.js"
+      "src/ui/hazardSources.js",
+      "src/liteMode.js"
     ],
     "external": [
       "hls.js",

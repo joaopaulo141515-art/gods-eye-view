@@ -3,6 +3,8 @@
  * @description Google Photorealistic 3D Tiles for the Cesium renderer, by
  * the routes `selectMapStartupRoute` (`src/maps/startupRoute.js`) names.
  */
+import { LITE_PHOTOREAL_SSE, liteModeEnabled } from '../../liteMode.js';
+
 export { selectMapStartupRoute } from '../../maps/startupRoute.js';
 
 const clean = (value) => String(value || '').trim();
@@ -44,7 +46,12 @@ export function browserMemoryClass() {
   };
 }
 
-const browserBudget = () => photorealCacheBudget(browserMemoryClass());
+const browserBudget = () => ({
+  ...photorealCacheBudget(browserMemoryClass()),
+  // Phone lite mode (src/liteMode.js): coarser city tiles load and draw
+  // faster on a phone GPU. Cesium's default is 16.
+  ...(liteModeEnabled() ? { maximumScreenSpaceError: LITE_PHOTOREAL_SSE } : {}),
+});
 
 /**
  * Load Google Photorealistic 3D Tiles through direct Google access when

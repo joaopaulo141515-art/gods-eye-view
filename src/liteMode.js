@@ -9,6 +9,8 @@ export const LITE_FRAME_RATE = 30;
 export const LITE_RESOLUTION_SCALE = 0.75;
 /** Globe tile screen-space error in lite mode (Cesium's default is 2). */
 export const LITE_GLOBE_SSE = 4;
+/** City (photorealistic 3D) tile screen-space error in lite mode; Cesium's default is 16. */
+export const LITE_PHOTOREAL_SSE = 24;
 
 let cached;
 
