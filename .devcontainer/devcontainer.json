@@ -1,15 +1,20 @@
 {
   "name": "God's Eye View",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
-  "hostRequirements": { "cpus": 2 },
-  "forwardPorts": [4173],
+  "hostRequirements": {
+    "cpus": 2
+  },
+  "forwardPorts": [
+    4173
+  ],
   "portsAttributes": {
     "4173": {
       "label": "God's Eye View",
       "onAutoForward": "openBrowser",
-      "visibility": "private"
+      "visibility": "public"
     }
   },
   "postCreateCommand": "npm ci",
-  "postStartCommand": "bash .devcontainer/start.sh"
+  "postStartCommand": "nohup bash .devcontainer/start.sh > /tmp/gev-start.log 2>&1 &",
+  "postAttachCommand": "bash .devcontainer/start.sh"
 }
