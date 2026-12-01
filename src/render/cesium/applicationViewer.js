@@ -4,9 +4,10 @@ import { frameRateCap } from '../../renderGovernor.js';
 import { preloadImageryAhead } from './imageryLookAhead.js';
 import { StarrySky } from './starrySky.js';
 import {
-  LITE_GLOBE_SSE,
-  LITE_RESOLUTION_SCALE,
+  liteGlobeSse,
   liteModeEnabled,
+  liteResolutionScale,
+  recordLiteContextLoss,
 } from '../../liteMode.js';
 
 /**
@@ -154,8 +155,13 @@ export function createApplicationViewer({
     applyModelAtmosphereWorkaround(viewer.scene);
     if (liteModeEnabled()) {
       // Phone lite mode (src/liteMode.js): fewer pixels and coarser tiles.
-      viewer.resolutionScale = LITE_RESOLUTION_SCALE;
-      viewer.scene.globe.maximumScreenSpaceError = LITE_GLOBE_SSE;
+      viewer.resolutionScale = liteResolutionScale();
+      viewer.scene.globe.maximumScreenSpaceError = liteGlobeSse();
+      // The phone's GPU dropped the globe: draw lighter after the reload.
+      viewer.scene.canvas?.addEventListener?.(
+        'webglcontextlost',
+        recordLiteContextLoss,
+      );
     }
     viewer.scene.globe.show = false;
     viewer.scene.skyAtmosphere.show = true;
