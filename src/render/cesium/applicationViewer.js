@@ -3,6 +3,11 @@ import { applyModelAtmosphereWorkaround } from '../../app/atmosphereCompat.js';
 import { frameRateCap } from '../../renderGovernor.js';
 import { preloadImageryAhead } from './imageryLookAhead.js';
 import { StarrySky } from './starrySky.js';
+import {
+  LITE_GLOBE_SSE,
+  LITE_RESOLUTION_SCALE,
+  liteModeEnabled,
+} from '../../liteMode.js';
 
 /**
  * At the farthest a hand can zoom out, the globe is this share of the
@@ -120,7 +125,7 @@ export function createApplicationViewer({
     container,
     applicationViewerOptions(creditContainer, {
       showRenderLoopErrors,
-      msaa,
+      msaa: liteModeEnabled() ? 0 : msaa,
     }),
   );
   try {
@@ -147,6 +152,11 @@ export function createApplicationViewer({
     // atmosphere fails to LINK on Apple's Metal backend and kills the
     // render loop. See app/atmosphereCompat.js.
     applyModelAtmosphereWorkaround(viewer.scene);
+    if (liteModeEnabled()) {
+      // Phone lite mode (src/liteMode.js): fewer pixels and coarser tiles.
+      viewer.resolutionScale = LITE_RESOLUTION_SCALE;
+      viewer.scene.globe.maximumScreenSpaceError = LITE_GLOBE_SSE;
+    }
     viewer.scene.globe.show = false;
     viewer.scene.skyAtmosphere.show = true;
     viewer.scene.skyAtmosphere.atmosphereLightIntensity = 18;

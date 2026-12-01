@@ -5,6 +5,9 @@ cd "$(dirname "$0")/.." || exit 1
 PORT=4173
 LOG=/tmp/gev-dev.log
 
+# Pick up the latest fixes pushed to this fork (safe no-op if offline/diverged).
+git pull --ff-only -q >/dev/null 2>&1 || true
+
 if ! curl -s -o /dev/null "http://localhost:$PORT/"; then
   export GEV_ALLOWED_HOSTS="${CODESPACE_NAME}-${PORT}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
   nohup npm run dev -- --port "$PORT" > "$LOG" 2>&1 &

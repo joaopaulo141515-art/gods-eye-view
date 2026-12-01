@@ -5,6 +5,7 @@
  * is kept across visits.
  */
 import { DEFAULT_FRAME_RATE, setFrameRateCap } from './renderGovernor.js';
+import { LITE_FRAME_RATE, liteModeEnabled } from './liteMode.js';
 
 const STORAGE_KEY = 'godsEyeView.frameRate';
 /** The lowest and highest rates the slider sets, and its step. */
@@ -29,14 +30,15 @@ export function frameRateOf(value) {
 
 /** The saved rate, or DEFAULT_FRAME_RATE. */
 function readSaved(storage) {
+  const fallback = liteModeEnabled() ? LITE_FRAME_RATE : DEFAULT_FRAME_RATE;
   try {
     const saved = storage?.getItem(STORAGE_KEY);
     return (
       (saved === null || saved === undefined ? null : frameRateOf(saved)) ??
-      DEFAULT_FRAME_RATE
+      fallback
     );
   } catch {
-    return DEFAULT_FRAME_RATE;
+    return fallback;
   }
 }
 
