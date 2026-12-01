@@ -1,0 +1,15 @@
+{
+  "name": "God's Eye View",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "hostRequirements": { "cpus": 2 },
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "God's Eye View",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "npm ci",
+  "postStartCommand": "bash .devcontainer/start.sh"
+}
