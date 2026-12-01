@@ -1,0 +1,40 @@
+# Builds the site on GitHub (the build needs ~2 GB of memory, more than a
+# free hosting plan has) and publishes the result to the `deploy` branch,
+# which the Render service in render.yaml serves.
+name: Build for hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # No keys here: the result is committed to a public branch.
+      - run: npm run build
+      - name: Publish to the deploy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B deploy
+          sed -i '/^dist$/d;/^\/dist$/d;/^dist\/$/d' .gitignore
+          git add -A .gitignore
+          git add -f dist
+          git commit -q -m "Site build from ${GITHUB_SHA}"
+          git push -f origin deploy

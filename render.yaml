@@ -1,0 +1,17 @@
+# One-click hosting on Render (free plan). The site is built by the
+# "Build for hosting" GitHub Action into the `deploy` branch; Render only
+# installs dependencies and serves it.
+services:
+  - type: web
+    name: gods-eye-view
+    runtime: node
+    plan: free
+    branch: deploy
+    buildCommand: npm ci --include=dev --no-audit --no-fund
+    startCommand: bash deploy/render-start.sh
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: GEV_KEY_SETUP_TRUSTED_PEERS
+        value: none
